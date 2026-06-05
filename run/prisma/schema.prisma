@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Run {
+  run_id          String    @id @db.VarChar(36) @map("run_id")
+  run_category_id String    @db.VarChar(36) @map("run_category_id")
+  user_id         String    @db.VarChar(36) @map("user_id")
+  vod_url         String    @db.VarChar(255) @map("vod_url")
+  run_duration    BigInt    @db.BigInt @map("run_duration")
+  submitted_at    DateTime  @map("submitted_at")
+  verified_at     DateTime? @map("verified_at")
+  status          String    @db.VarChar(25) @map("status")
+
+  comments Comment[]
+
+  @@map("runs")
+}
+
+model Comment {
+  comment_id String   @id @db.VarChar(36) @map("comment_id")
+  run_id     String   @db.VarChar(36) @map("run_id")
+  user_id    String   @db.VarChar(36) @map("user_id")
+  comment    String   @db.VarChar(255) @map("comment")
+  created_at DateTime @map("created_at")
+
+  run Run @relation(fields: [run_id], references: [run_id])
+
+  @@map("comments")
+}

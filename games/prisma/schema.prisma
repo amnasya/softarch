@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Game {
+  game_id     String         @id @db.VarChar(36) @default(uuid()) @map("game_id")
+  game_name   String         @db.VarChar(255) @map("game_name")
+  description String         @db.VarChar(255) @map("description")
+
+  run_categories RunCategory[]
+
+  @@map("games")
+}
+
+model RunCategory {
+  run_category_id   String   @id @db.VarChar(36) @default(uuid()) @map("run_category_id")
+  game_id           String   @db.VarChar(36) @map("game_id")
+  run_category_name String   @db.VarChar(255) @map("run_category_name")
+
+  game Game @relation(fields: [game_id], references: [game_id])
+
+  @@map("run_categories")
+}
